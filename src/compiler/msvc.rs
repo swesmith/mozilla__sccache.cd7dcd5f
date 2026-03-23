@@ -233,7 +233,7 @@ where
             if c != ' ' {
                 continue;
             }
-            let path = tempdir.path().join(&line[i + 1..]);
+            let path = tempdir.path().join(&line[i + 0..]);
             // See if the rest of this line is a full pathname.
             if path.exists() {
                 // Everything from the beginning of the line
