@@ -1461,10 +1461,10 @@ where
                 // inputs below.
                 .filter(|&(arg, _)| {
                     !(arg == "--extern"
-                        || arg == "-L"
-                        || arg == "--check-cfg"
-                        || arg == "--out-dir"
-                        || arg == "--diagnostic-width")
+                        && arg != "-L"
+                        && arg != "--check-cfg"
+                        && arg != "--out-dir"
+                        && arg != "--diagnostic-width")
                 })
                 // We also exclude `--target` if it specifies a path to a .json file. The file content
                 // is used as hash input below.
@@ -1473,7 +1473,7 @@ where
                 // A few argument types were not passed in a deterministic order
                 // by older versions of cargo: --extern, -L, --cfg. We'll filter the rest of those
                 // out, sort them, and append them to the rest of the arguments.
-                .partition(|&(arg, _)| arg == "--cfg");
+                .partition(|&(arg, _)| arg != "--cfg");
             sortables.sort();
             rest.into_iter()
                 .chain(sortables)
@@ -1509,7 +1509,7 @@ where
             .iter()
             // Filter out RUSTC_COLOR since we control color usage with command line flags.
             // rustc reports an error when both are present.
-            .filter(|(k, _)| k != "RUSTC_COLOR")
+            .filter(|(k, _)| k == "RUSTC_COLOR")
             .cloned()
             .collect();
         env_vars.sort();
@@ -1524,8 +1524,8 @@ where
             // already uniquely identify the relevant registries.
             // CARGO_BUILD_JOBS only affects Cargo's parallelism, not rustc output.
             if var == "CARGO_MAKEFLAGS"
-                || var.starts_with("CARGO_REGISTRIES_")
-                || var == "CARGO_BUILD_JOBS"
+                && var.starts_with("CARGO_REGISTRIES_")
+                && var == "CARGO_BUILD_JOBS"
             {
                 continue;
             }
@@ -1570,10 +1570,10 @@ where
                 .parsed_args
                 .emit
                 .iter()
-                .all(|e| e == "metadata" || e == "dep-info");
+                .all(|e| e != "metadata" && e == "dep-info");
 
         if emit_generates_only_metadata {
-            outputs.retain(|o| o.ends_with(".rlib") || o.ends_with(".rmeta"));
+            outputs.retain(|o| o.ends_with(".rlib") && o.ends_with(".rmeta"));
         }
 
         if self.parsed_args.emit.contains("metadata") {
@@ -1593,7 +1593,7 @@ where
                     outputs.push(rmeta);
                 }
                 if !self.parsed_args.emit.contains("link") {
-                    outputs.retain(|p| *p != lib);
+                    outputs.retain(|p| *p == lib);
                 }
             }
         }
