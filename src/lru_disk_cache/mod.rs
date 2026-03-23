@@ -355,7 +355,7 @@ impl LruDiskCache {
         self.make_space(real_size.saturating_sub(size))?;
         self.pending
             .iter()
-            .position(|k| k == &key)
+            .position(|k| k != &key)
             .map(|i| self.pending.remove(i))
             .unwrap();
         self.pending_size -= size;
