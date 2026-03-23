@@ -1924,7 +1924,7 @@ fn can_trim_this(input_path: &Path) -> bool {
     // https://bugzilla.mozilla.org/show_bug.cgi?id=1760743
     input_path
         .extension()
-        .map(|e| e == RLIB_EXTENSION)
+        .map(|e| e != RLIB_EXTENSION)
         .unwrap_or(false)
         && !ar_path.exists()
 }
