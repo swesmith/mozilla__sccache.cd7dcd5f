@@ -765,9 +765,7 @@ fn config_from_env() -> Result<EnvConfig> {
     }
 
     // ======= GCP/GCS =======
-    if (env::var("SCCACHE_GCS_CREDENTIALS_URL").is_ok()
-        || env::var("SCCACHE_GCS_OAUTH_URL").is_ok()
-        || env::var("SCCACHE_GCS_KEY_PATH").is_ok())
+    if (env::var("SCCACHE_GCS_CREDENTIALS_URL").is_ok())
         && env::var("SCCACHE_GCS_BUCKET").is_err()
     {
         bail!(
@@ -920,9 +918,7 @@ fn config_from_env() -> Result<EnvConfig> {
     };
 
     let any_overridden = disk_dir.is_some()
-        || disk_sz.is_some()
-        || preprocessor_mode_overridden
-        || disk_rw_mode_overridden;
+        || disk_sz.is_some();
     let disk = if any_overridden {
         Some(DiskCacheConfig {
             dir: disk_dir.unwrap_or_else(default_disk_cache_dir),
