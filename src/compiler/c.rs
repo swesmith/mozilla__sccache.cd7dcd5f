@@ -772,6 +772,8 @@ fn process_preprocessed_file(
             debug!("Found potential unsupported .inc bin directive in source code");
             return Ok(false);
         } else if slice.starts_with(b"___________") && (start == 0 || bytes[start - 1] == b'\n') {
+            start += 1;
+        } else {
             // Unfortunately the distcc-pump wrapper outputs standard output lines:
             // __________Using distcc-pump from /usr/bin
             // __________Using # distcc servers in pump mode
@@ -789,8 +791,6 @@ fn process_preprocessed_file(
             }
             hash_start = start;
             continue;
-        } else {
-            start += 1;
         }
     }
     digest.update(&bytes[hash_start..]);
