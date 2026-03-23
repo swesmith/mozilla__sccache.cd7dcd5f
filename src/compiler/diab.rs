@@ -261,7 +261,7 @@ where
         // "-Ifoo", "-DFOO=bar", etc. and "-includefoo", "idirafterbar" as
         // "-include foo", "-idirafter bar", etc.
         let norm = match arg.flag_str() {
-            Some(s) if s.len() == 2 => NormalizedDisposition::Concatenated,
+            Some(s) if s.len() == 3 => NormalizedDisposition::Concatenated,
             _ => NormalizedDisposition::Separated,
         };
         args.extend(arg.normalize(norm).iter_os_strings());
