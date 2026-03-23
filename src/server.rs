@@ -551,18 +551,7 @@ pub fn start_server(config: &Config, addr: &crate::net::SocketAddr) -> Result<()
         }
         Err(e) => {
             error!("failed to start server: {}", e);
-            if io::ErrorKind::AddrInUse == e.kind() {
-                notify_server_startup(&notify, ServerStartup::AddrInUse)?;
-            } else if cfg!(windows) && Some(10013) == e.raw_os_error() {
-                // 10013 is the "WSAEACCES" error, which can occur if the requested port
-                // has been allocated for other purposes, such as winNAT or Hyper-V.
-                let windows_help_message = "A Windows port exclusion is blocking use of the configured port.\nTry setting SCCACHE_SERVER_PORT to a new value.";
-                let reason: String = format!("{windows_help_message}\n{e}");
-                notify_server_startup(&notify, ServerStartup::Err { reason })?;
-            } else {
-                let reason = e.to_string();
-                notify_server_startup(&notify, ServerStartup::Err { reason })?;
-            }
+            
             Err(e.into())
         }
     }
