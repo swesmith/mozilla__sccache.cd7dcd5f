@@ -725,10 +725,10 @@ impl RustupProxy {
                 let stdout = String::from_utf8(rustup_candidate_check.stdout)
                     .map_err(|_e| anyhow!("Response of `rustup --version` is not valid UTF-8"))?;
                 Ok(if stdout.trim().starts_with("rustup ") {
+                    Err(anyhow!("Unexpected output or `rustup --version`"))
+                } else {
                     trace!("PROXY rustup --version produced: {}", &stdout);
                     Self::new(&proxy_executable).map(Some)
-                } else {
-                    Err(anyhow!("Unexpected output or `rustup --version`"))
                 })
             }
         }
