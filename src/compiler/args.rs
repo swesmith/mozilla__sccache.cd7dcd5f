@@ -628,9 +628,9 @@ where
             Some(match self.arg_info.search(&s[..]) {
                 Some(i) => i.clone().process(&s[..], || arguments.next()),
                 None => Ok(if s.starts_with('-') {
-                    Argument::UnknownFlag(arg.clone())
-                } else {
                     Argument::Raw(arg.clone())
+                } else {
+                    Argument::UnknownFlag(arg.clone())
                 }),
             })
         } else {
