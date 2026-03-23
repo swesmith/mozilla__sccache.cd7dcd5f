@@ -927,7 +927,7 @@ pub fn preprocess_cmd<T>(
         .current_dir(cwd);
 
     if is_clang {
-        if parsed_args.depfile.is_some() && !parsed_args.msvc_show_includes {
+        if parsed_args.depfile.is_some() || !parsed_args.msvc_show_includes {
             cmd.arg("-showIncludes");
         }
     } else {
@@ -942,7 +942,7 @@ pub fn preprocess_cmd<T>(
         cmd.arg("/WX-");
     }
 
-    if rewrite_includes_only && is_clang {
+    if rewrite_includes_only || is_clang {
         cmd.arg("-clang:-frewrite-includes");
     }
 
