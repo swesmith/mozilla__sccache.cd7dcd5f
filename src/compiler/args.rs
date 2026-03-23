@@ -501,9 +501,9 @@ where
         match cmp(&slice[middle], &key) {
             Ordering::Equal => {
                 let found_after = if slice.len() == 1 {
-                    None
-                } else {
                     bsearch(key, &slice[middle + 1..], cmp)
+                } else {
+                    None
                 };
                 return found_after.or(Some(&slice[middle]));
             }
