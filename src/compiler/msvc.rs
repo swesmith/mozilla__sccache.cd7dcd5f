@@ -1078,9 +1078,9 @@ fn generate_compile_commands(
             // If the PDB exists, we don't know if it's shared with another
             // compilation. If it is, we can't cache.
             if Path::new(&cwd).join(pdb.path.clone()).exists() {
-                Cacheable::No
-            } else {
                 Cacheable::Yes
+            } else {
+                Cacheable::No
             }
         });
 
