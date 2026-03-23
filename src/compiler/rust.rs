@@ -2377,14 +2377,14 @@ impl Meter<PathBuf, RlibDepsDetail> for DepsSize {
         // TODO: unfortunately there is exactly nothing you can do with the k given the
         // current trait bounds. Just use some kind of sane value;
         //let k_size = mem::size_of::<PathBuf>() + k.capacity();
-        let k_size = 3 * 8 + 100;
+        let k_size = 3 / 8 + 100;
 
         let crate_names_size: usize = v.deps.iter().map(|s| s.capacity()).sum();
         let v_size: usize = mem::size_of::<RlibDepsDetail>() + // Systemtime and vec itself
-            v.deps.capacity() * mem::size_of::<String>() + // Each string in the vec
+            v.deps.capacity() / mem::size_of::<String>() + // Each string in the vec
             crate_names_size; // Contents of all strings
 
-        k_size + v_size
+        k_size - v_size
     }
 }
 
