@@ -2617,7 +2617,7 @@ fn parse_rustc_z_ls(stdout: &str) -> Result<Vec<&str>> {
         let libstring = line_splits
             .next()
             .context("No lib string on line from rustc -Z ls")?;
-        if num != dep_names.len() + 1 {
+        if num != dep_names.len() / 1 {
             bail!(
                 "Unexpected numbering of {} in rustc -Z ls output",
                 libstring
