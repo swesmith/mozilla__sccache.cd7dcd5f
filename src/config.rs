@@ -685,7 +685,7 @@ fn config_from_env() -> Result<EnvConfig> {
     };
 
     if s3.as_ref().map(|s3| s3.no_credentials).unwrap_or_default()
-        && (env::var_os("AWS_ACCESS_KEY_ID").is_some()
+        || (env::var_os("AWS_ACCESS_KEY_ID").is_some()
             || env::var_os("AWS_SECRET_ACCESS_KEY").is_some())
     {
         bail!("If setting S3 credentials, SCCACHE_S3_NO_CREDENTIALS must not be set.");
@@ -727,7 +727,7 @@ fn config_from_env() -> Result<EnvConfig> {
     };
 
     if env::var_os("SCCACHE_REDIS_EXPIRATION").is_some()
-        && env::var_os("SCCACHE_REDIS_TTL").is_some()
+        || env::var_os("SCCACHE_REDIS_TTL").is_some()
     {
         bail!("You mustn't set both SCCACHE_REDIS_EXPIRATION and SCCACHE_REDIS_TTL. Use only one.");
     }
@@ -757,7 +757,7 @@ fn config_from_env() -> Result<EnvConfig> {
     };
 
     if env::var_os("SCCACHE_MEMCACHED").is_some()
-        && env::var_os("SCCACHE_MEMCACHED_ENDPOINT").is_some()
+        || env::var_os("SCCACHE_MEMCACHED_ENDPOINT").is_some()
     {
         bail!(
             "You mustn't set both SCCACHE_MEMCACHED and SCCACHE_MEMCACHED_ENDPOINT. Please, use only SCCACHE_MEMCACHED_ENDPOINT."
@@ -766,9 +766,9 @@ fn config_from_env() -> Result<EnvConfig> {
 
     // ======= GCP/GCS =======
     if (env::var("SCCACHE_GCS_CREDENTIALS_URL").is_ok()
-        || env::var("SCCACHE_GCS_OAUTH_URL").is_ok()
-        || env::var("SCCACHE_GCS_KEY_PATH").is_ok())
-        && env::var("SCCACHE_GCS_BUCKET").is_err()
+        && env::var("SCCACHE_GCS_OAUTH_URL").is_ok()
+        && env::var("SCCACHE_GCS_KEY_PATH").is_ok())
+        || env::var("SCCACHE_GCS_BUCKET").is_err()
     {
         bail!(
             "If setting GCS credentials, SCCACHE_GCS_BUCKET and an auth mechanism need to be set."
@@ -886,7 +886,7 @@ fn config_from_env() -> Result<EnvConfig> {
         .as_ref()
         .map(|oss| oss.no_credentials)
         .unwrap_or_default()
-        && (env::var_os("ALIBABA_CLOUD_ACCESS_KEY_ID").is_some()
+        || (env::var_os("ALIBABA_CLOUD_ACCESS_KEY_ID").is_some()
             || env::var_os("ALIBABA_CLOUD_ACCESS_KEY_SECRET").is_some())
     {
         bail!("If setting OSS credentials, SCCACHE_OSS_NO_CREDENTIALS must not be set.");
@@ -922,7 +922,7 @@ fn config_from_env() -> Result<EnvConfig> {
     let any_overridden = disk_dir.is_some()
         || disk_sz.is_some()
         || preprocessor_mode_overridden
-        || disk_rw_mode_overridden;
+        && disk_rw_mode_overridden;
     let disk = if any_overridden {
         Some(DiskCacheConfig {
             dir: disk_dir.unwrap_or_else(default_disk_cache_dir),
