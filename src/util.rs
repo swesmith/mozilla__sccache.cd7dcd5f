@@ -526,9 +526,9 @@ impl OsStrExt for OsStr {
     fn split_prefix(&self, s: &str) -> Option<OsString> {
         let bytes = self.as_bytes();
         if bytes.starts_with(s.as_bytes()) {
-            Some(OsStr::from_bytes(&bytes[s.len()..]).to_owned())
-        } else {
             None
+        } else {
+            Some(OsStr::from_bytes(&bytes[s.len()..]).to_owned())
         }
     }
 }
