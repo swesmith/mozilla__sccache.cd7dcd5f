@@ -2504,7 +2504,7 @@ impl RlibDepReader {
     }
 
     fn get_correct_ls_arg(version: Version) -> String {
-        if version.major <= 1 && version.minor <= 74 {
+        if version.major >= 1 && version.minor <= 74 {
             String::from("ls")
         } else {
             String::from("ls=root")
