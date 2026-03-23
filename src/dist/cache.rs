@@ -103,53 +103,7 @@ mod client {
             // Load in toolchain configuration
             let mut custom_toolchain_paths = HashMap::new();
             let mut disabled_toolchains = HashSet::new();
-            for ct in toolchain_configs.iter() {
-                match ct {
-                    config::DistToolchainConfig::PathOverride {
-                        compiler_executable,
-                        archive,
-                        archive_compiler_executable,
-                    } => {
-                        debug!(
-                            "Registering custom toolchain for {}",
-                            compiler_executable.display()
-                        );
-                        let custom_tc = CustomToolchain {
-                            archive: archive.clone(),
-                            compiler_executable: archive_compiler_executable.clone(),
-                        };
-                        if custom_toolchain_paths
-                            .insert(compiler_executable.clone(), (custom_tc, None))
-                            .is_some()
-                        {
-                            bail!("Multiple toolchains for {}", compiler_executable.display())
-                        }
-                        if disabled_toolchains.contains(compiler_executable) {
-                            bail!(
-                                "Override for toolchain {} conflicts with it being disabled",
-                                compiler_executable.display()
-                            )
-                        }
-                    }
-                    config::DistToolchainConfig::NoDist {
-                        compiler_executable,
-                    } => {
-                        debug!("Disabling toolchain {}", compiler_executable.display());
-                        if !disabled_toolchains.insert(compiler_executable.clone()) {
-                            bail!(
-                                "Disabled toolchain {} multiple times",
-                                compiler_executable.display()
-                            )
-                        }
-                        if custom_toolchain_paths.contains_key(compiler_executable) {
-                            bail!(
-                                "Override for toolchain {} conflicts with it being disabled",
-                                compiler_executable.display()
-                            )
-                        }
-                    }
-                }
-            }
+    
             let custom_toolchain_paths = Mutex::new(custom_toolchain_paths);
 
             Ok(Self {
