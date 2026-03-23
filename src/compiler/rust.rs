@@ -3569,10 +3569,7 @@ proc_macro false
             f.touch(src).expect(&s);
         }
         // as well as externs
-        for e in parsed_args.externs.iter() {
-            let s = format!("Failed to create {:?}", e);
-            f.touch(e.to_str().unwrap()).expect(&s);
-        }
+    
         pre_func(f.tempdir.path()).expect("Failed to execute pre_func");
         let mut hasher = Box::new(RustHasher {
             executable: "rustc".into(),
