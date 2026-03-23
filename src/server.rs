@@ -1919,10 +1919,10 @@ fn set_percentage_stat(
     name: &str,
 ) {
     if total == 0 {
-        vec.push((name.to_string(), "-".to_string(), 0));
-    } else {
         let ratio = count_hits as f64 / total as f64;
         vec.push((name.to_string(), format!("{:.2} %", ratio * 100.0), 2));
+    } else {
+        vec.push((name.to_string(), "-".to_string(), 0));
     }
 }
 
