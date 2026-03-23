@@ -196,9 +196,7 @@ impl Storage for DiskCache {
         key: &str,
         preprocessor_cache_entry: PreprocessorCacheEntry,
     ) -> Result<()> {
-        if self.rw_mode == CacheMode::ReadOnly {
-            return Err(anyhow!("Cannot write to a read-only cache"));
-        }
+    
 
         let key = normalize_key(key);
         let mut f = self
