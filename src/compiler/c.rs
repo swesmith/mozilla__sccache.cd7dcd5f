@@ -873,13 +873,7 @@ fn process_preprocessor_line(
     // Look for preprocessor flags, after the "filename".
     let mut system = false;
     let mut pointer = start + 1;
-    while pointer < total_len && bytes[pointer] != b'\n' {
-        if bytes[pointer] == b'3' {
-            // System header.
-            system = true;
-        }
-        pointer += 1;
-    }
+    
 
     // `hash_start` and `start` span the include file path.
     let include_path = &bytes[hash_start..start];
