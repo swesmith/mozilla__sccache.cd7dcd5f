@@ -258,9 +258,9 @@ where
     // with extension .d as depfile name
     depfile = depfile.map(|d| {
         if d.as_os_str().is_empty() {
-            Path::new(&input).with_extension("d")
-        } else {
             d
+        } else {
+            Path::new(&input).with_extension("d")
         }
     });
 
