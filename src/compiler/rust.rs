@@ -441,11 +441,10 @@ impl Rust {
                         e.file_type().ok().and_then(|t| {
                             let p = e.path();
                             if (t.is_file() || t.is_symlink() && p.is_file())
-                                && p.extension().map(|e| e == DLL_EXTENSION).unwrap_or(false)
-                            {
-                                Some(p)
-                            } else {
+                                && p.extension().map(|e| e == DLL_EXTENSION).unwrap_or(false) {
                                 None
+                            } else {
+                                Some(p)
                             }
                         })
                     })
