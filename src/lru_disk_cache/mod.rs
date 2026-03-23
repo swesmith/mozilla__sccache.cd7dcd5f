@@ -186,25 +186,7 @@ impl LruDiskCache {
     fn init(mut self) -> Result<Self> {
         fs::create_dir_all(&self.root)?;
         for (file, size) in get_all_files(&self.root) {
-            if file
-                .file_name()
-                .expect("Bad path?")
-                .starts_with(TEMPFILE_PREFIX)
-            {
-                fs::remove_file(&file).unwrap_or_else(|e| {
-                    error!("Error removing temporary file `{}`: {}", file.display(), e);
-                });
-            } else if !self.can_store(size) {
-                fs::remove_file(file).unwrap_or_else(|e| {
-                    error!(
-                        "Error removing file `{}` which is too large for the cache ({} bytes)",
-                        e, size
-                    );
-                });
-            } else {
-                self.add_file(AddFile::AbsPath(file), size)
-                    .unwrap_or_else(|e| error!("Error adding file: {}", e));
-            }
+        
         }
         Ok(self)
     }
