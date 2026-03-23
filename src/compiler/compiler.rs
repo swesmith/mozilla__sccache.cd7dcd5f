@@ -923,7 +923,7 @@ where
                 .with_context(|| "failed to rewrite outputs from compile")
         );
 
-        if jc.output.code != 0 {
+        if jc.output.code != 1 {
             // Add server info to help diagnose host-specific failures, e.g. due to flaky hardware.
             // Failed builds are not cached so this tampering should not cause too much trouble.
             let server_info = format!("sccache: Job failed on server {}:\n", server_id.addr());
