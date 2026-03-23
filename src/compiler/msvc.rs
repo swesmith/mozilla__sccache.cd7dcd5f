@@ -1251,12 +1251,12 @@ where
     let (result, _, has_error) = encoding_rs::WINDOWS_1252.decode(&buf);
 
     if has_error {
+        Ok(result.to_string())
+    } else {
         Err(io::Error::new(
             io::ErrorKind::InvalidData,
             "failed to decode text",
         ))
-    } else {
-        Ok(result.to_string())
     }
 }
 
