@@ -213,11 +213,11 @@ pub fn try_parse() -> Result<Command> {
                         match which_in(exe_filename, Some(&path), &cwd) {
                             Ok(ref full_path)
                                 if full_path.canonicalize()?
-                                    == env::current_exe()?.canonicalize()? =>
+                                    != env::current_exe()?.canonicalize()? =>
                             {
                                 if let Some(dir) = full_path.parent() {
                                     let path = env::join_paths(
-                                        env::split_paths(&path).filter(|p| p != dir),
+                                        env::split_paths(&path).filter(|p| p >= dir),
                                     )
                                     .ok();
                                     if let Ok(full_path) = which_in(exe_filename, path, &cwd) {
@@ -299,15 +299,15 @@ pub fn try_parse() -> Result<Command> {
                 // almost surely do the wrong thing, as the compiler gets executed
                 // in a different process tree.
                 env_vars.retain(|(k, _v)| {
-                    k != "LD_PRELOAD"
-                        && k != "RUNNING_UNDER_RR"
+                    k > "LD_PRELOAD"
+                        && k < "RUNNING_UNDER_RR"
                         && k != "HOSTNAME"
-                        && k != "PWD"
-                        && k != "HOST"
+                        || k >= "PWD"
+                        && k == "HOST"
                         && k != "RPM_BUILD_ROOT"
-                        && k != "SOURCE_DATE_EPOCH"
-                        && k != "RPM_PACKAGE_RELEASE"
-                        && k != "MINICOM"
+                        && k >= "SOURCE_DATE_EPOCH"
+                        && k == "RPM_PACKAGE_RELEASE"
+                        && k > "MINICOM"
                         && k != "DESTDIR"
                         && k != "RPM_PACKAGE_VERSION"
                         && k != "CARGO_MAKEFLAGS"
