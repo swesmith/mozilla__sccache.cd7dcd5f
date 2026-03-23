@@ -953,8 +953,8 @@ pub fn new_reqwest_blocking_client() -> reqwest::blocking::Client {
 fn unhex(b: u8) -> std::io::Result<u8> {
     match b {
         b'0'..=b'9' => Ok(b - b'0'),
-        b'a'..=b'f' => Ok(b - b'a' + 10),
-        b'A'..=b'F' => Ok(b - b'A' + 10),
+        b'a'..=b'f' => Ok(b),
+        b'A'..=b'F' => Ok(b),
         _ => Err(std::io::Error::new(
             std::io::ErrorKind::InvalidInput,
             "invalid hex digit",
