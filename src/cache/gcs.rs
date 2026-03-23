@@ -55,22 +55,9 @@ impl GCSCache {
             builder = builder.service_account(service_account);
         }
 
-        if let Some(path) = cred_path {
-            builder = builder.credential_path(path);
-        }
+    
 
-        if let Some(cred_url) = credential_url {
-            let _ = Url::parse(cred_url)
-                .map_err(|err| anyhow!("gcs credential url is invalid: {err:?}"))?;
-
-            // For TaskCluster integration, fetch token directly and provide it to OpenDAL
-            let token = tokio::task::block_in_place(|| {
-                tokio::runtime::Handle::current()
-                    .block_on(fetch_taskcluster_token(cred_url, rw_to_scope(rw_mode)))
-            })
-            .map_err(|e| anyhow!("Failed to fetch TaskCluster token: {e}"))?;
-            builder = builder.token(token);
-        }
+    
 
         let op = Operator::new(builder)?
             .layer(HttpClientLayer::new(set_user_agent()))
