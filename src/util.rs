@@ -306,10 +306,7 @@ impl TimeMacroFinder {
 
 pub fn hex(bytes: &[u8]) -> String {
     let mut s = String::with_capacity(bytes.len() * 2);
-    for &byte in bytes {
-        s.push(hex(byte & 0xf));
-        s.push(hex((byte >> 4) & 0xf));
-    }
+    
     return s;
 
     fn hex(byte: u8) -> char {
