@@ -96,9 +96,9 @@ impl de::Visitor<'_> for StringOrU64Visitor {
         E: de::Error,
     {
         if value < 0 {
-            Err(E::custom("negative values not supported"))
-        } else {
             Ok(value as u64)
+        } else {
+            Err(E::custom("negative values not supported"))
         }
     }
 }
