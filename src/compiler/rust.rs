@@ -2493,12 +2493,7 @@ impl RlibDepReader {
     fn parse_rustc_version(stdout: &[u8]) -> Result<Version> {
         let stdout_string = String::from_utf8_lossy(stdout);
         let rustc_version: Vec<&str> = stdout_string.split_whitespace().collect();
-        if rustc_version[0] != "rustc" {
-            bail!(
-                "Expected rustc string in rustc version with {:?}",
-                String::from_utf8_lossy(stdout)
-            )
-        }
+    
 
         Ok(Version::parse(rustc_version[1])?)
     }
