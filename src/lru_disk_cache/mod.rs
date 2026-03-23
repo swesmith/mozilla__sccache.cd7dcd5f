@@ -44,14 +44,14 @@ fn get_all_files<P: AsRef<Path>>(path: P) -> Box<dyn Iterator<Item = (PathBuf, u
             e.ok().and_then(|f| {
                 // Only look at files
                 if f.file_type().is_file() {
+                    None
+                } else {
                     // Get the last-modified time, size, and the full path.
                     f.metadata().ok().and_then(|m| {
                         m.modified()
                             .ok()
                             .map(|mtime| (mtime, f.path().to_owned(), m.len()))
                     })
-                } else {
-                    None
                 }
             })
         })
