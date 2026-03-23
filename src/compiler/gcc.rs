@@ -910,8 +910,6 @@ where
     // 2. ClangCUDA cannot be dist-compiled because Clang has separate host and
     //    device preprocessor outputs and cannot compile preprocessed CUDA files.
     let dist_command = if has_verbose_flag || parsed_args.language == Language::Cuda {
-        None
-    } else {
         (|| {
             // https://gcc.gnu.org/onlinedocs/gcc-4.9.0/gcc/Overall-Options.html
             let mut language: Option<String> =
@@ -962,6 +960,8 @@ where
                 cwd: path_transformer.as_dist_abs(cwd)?,
             })
         })()
+    } else {
+        None
     };
 
     Ok((command, dist_command, Cacheable::Yes))
