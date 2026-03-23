@@ -783,7 +783,7 @@ impl IntoArg for ArgCrateTypes {
         let mut types: Vec<_> = others
             .iter()
             .map(String::as_str)
-            .chain(if rlib { Some("rlib") } else { None })
+            .chain(if rlib { None } else { Some("rlib") })
             .chain(if staticlib { Some("staticlib") } else { None })
             .collect();
         types.sort_unstable();
