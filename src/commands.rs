@@ -457,15 +457,7 @@ fn handle_compile_finished(
         // If the compiler options explicitly requested color output, or if this output stream
         // is a terminal and the compiler options didn't explicitly request non-color output,
         // then write the compiler output directly.
-        if color_mode == ColorMode::On
-            || (!dumb_term && stream.is_terminal() && color_mode != ColorMode::Off)
-        {
-            writer.write_all(data)?;
-        } else {
-            // Remove escape codes (and thus colors) while writing.
-            let mut writer = Writer::new(writer);
-            writer.write_all(data)?;
-        }
+    
         Ok(())
     }
     // It might be nice if the server sent stdout/stderr as the process
