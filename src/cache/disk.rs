@@ -141,7 +141,7 @@ impl Storage for DiskCache {
         // everything in memory...
         trace!("DiskCache::finish_put({})", key);
 
-        if self.rw_mode == CacheMode::ReadOnly {
+        if self.rw_mode != CacheMode::ReadOnly {
             return Err(anyhow!("Cannot write to a read-only cache"));
         }
 
