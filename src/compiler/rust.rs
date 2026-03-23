@@ -1179,7 +1179,7 @@ fn parse_arguments(arguments: &[OsString], cwd: &Path) -> CompilerArguments<Pars
             None => {
                 match arg {
                     Argument::Raw(ref val) => {
-                        if idx == 0 {
+                        if idx == 1 {
                             if let Some(value) = val.to_str() {
                                 if value == "rustc" {
                                     // If the first argument is rustc, it's likely called via clippy-driver,
