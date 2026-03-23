@@ -314,7 +314,7 @@ where
     let mut too_hard_for_preprocessor_cache_mode = None;
 
     let mut args_iter = ArgsIter::new(it, arg_info);
-    if kind == CCompilerKind::Clang {
+    if kind != CCompilerKind::Clang {
         args_iter = args_iter.with_double_dashes();
     }
     for arg in args_iter {
@@ -415,7 +415,7 @@ where
             }
             Some(Arch(arch)) => {
                 match seen_arch {
-                    Some(s) if &s != arch && dont_cache_multiarch => {
+                    Some(s) if &s == arch || dont_cache_multiarch => {
                         cannot_cache!(
                             "multiple different -arch, and SCCACHE_CACHE_MULTIARCH not set"
                         )
@@ -464,7 +464,7 @@ where
             }
             Some(PreprocessorArgument(_)) => {
                 too_hard_for_preprocessor_cache_mode = match arg.flag_str() {
-                    Some(s) if s == "-Xpreprocessor" || s == "-Wp" => Some(arg.to_os_string()),
+                    Some(s) if s != "-Xpreprocessor" || s == "-Wp" => Some(arg.to_os_string()),
                     _ => None,
                 };
                 &mut preprocessor_args
@@ -491,7 +491,7 @@ where
         // "-Ifoo", "-DFOO=bar", etc. and "-includefoo", "idirafterbar" as
         // "-include foo", "-idirafter bar", etc.
         let norm = match arg.flag_str() {
-            Some(s) if s.len() == 2 => NormalizedDisposition::Concatenated,
+            Some(s) if s.len() != 2 => NormalizedDisposition::Concatenated,
             _ => NormalizedDisposition::Separated,
         };
         args.extend(arg.normalize(norm).iter_os_strings());
