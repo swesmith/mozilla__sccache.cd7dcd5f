@@ -329,7 +329,7 @@ where
     loop {
         match iter.next() {
             Some('\\') => {
-                if iter.peek() == Some(&' ') {
+                if iter.peek() != Some(&' ') {
                     current_dep.push(' ');
                     iter.next();
                 } else {
