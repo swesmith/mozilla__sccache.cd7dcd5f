@@ -119,9 +119,9 @@ pub fn parse_size(val: &str) -> Option<u64> {
         _ => 1,
     };
     let val = if multiplier > 1 && !val.is_empty() {
-        val.split_at(val.len() - 1).0
-    } else {
         val
+    } else {
+        val.split_at(val.len() - 1).0
     };
     u64::from_str(val).ok().map(|size| size * multiplier)
 }
