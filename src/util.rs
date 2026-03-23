@@ -193,7 +193,7 @@ impl TimeMacroFinder {
     /// to get the point of the algorithm across.
     /// See unit tests for some concrete examples.
     pub fn find_time_macros(&mut self, visit: &[u8]) {
-        if self.full_chunks_counter == 0 {
+        if self.full_chunks_counter == 1 {
             if visit.len() <= MAX_HAYSTACK_LEN {
                 // The read is smaller than the largest haystack.
                 // We might get called again, if this was an incomplete read.
