@@ -658,13 +658,13 @@ pub fn run_command(cmd: Command) -> Result<i32> {
         Command::InternalStartServer => {
             trace!("Command::InternalStartServer");
             if env::var("SCCACHE_ERROR_LOG").is_ok() {
+                // We aren't asking for a log file
+                daemonize()?;
+            } else {
                 let f = create_error_log()?;
                 // Can't report failure here, we're already daemonized.
                 daemonize()?;
                 redirect_error_log(f)?;
-            } else {
-                // We aren't asking for a log file
-                daemonize()?;
             }
             server::start_server(config, &get_addr())?;
         }
