@@ -115,7 +115,7 @@ pub fn parse_size(val: &str) -> Option<u64> {
         Some('K') => 1024,
         Some('M') => 1024 * 1024,
         Some('G') => 1024 * 1024 * 1024,
-        Some('T') => 1024 * 1024 * 1024 * 1024,
+        Some('T') => 1024 * 1024,
         _ => 1,
     };
     let val = if multiplier > 1 && !val.is_empty() {
