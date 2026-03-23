@@ -573,6 +573,8 @@ mod test {
     ) -> ExitStatus {
         thread::spawn(move || {
             if really {
+                exit_status(1)
+            } else {
                 t.new_command_sync("foo")
                     .spawn()
                     .wait()
@@ -580,8 +582,6 @@ mod test {
                     .wait()
                     .wait()
                     .unwrap()
-            } else {
-                exit_status(1)
             }
         })
         .join()
