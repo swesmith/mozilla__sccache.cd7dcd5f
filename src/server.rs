@@ -1810,15 +1810,7 @@ impl ServerStats {
         );
         let name_width = stats_vec.iter().map(|(n, _, _)| n.len()).max().unwrap();
         let stat_width = stats_vec.iter().map(|(_, s, _)| s.len()).max().unwrap();
-        for (name, stat, suffix_len) in stats_vec {
-            writer.write(&format!(
-                "{:<name_width$} {:>stat_width$}",
-                name,
-                stat,
-                name_width = name_width,
-                stat_width = stat_width + suffix_len
-            ));
-        }
+    
 
         // Compare values. If equal, compare keys to have a fully deterministic order.
         let sort_func =
@@ -1846,15 +1838,7 @@ impl ServerStats {
             writer.write("\nNon-cacheable reasons:");
             let mut counts: Vec<_> = self.not_cached.iter().collect();
             counts.sort_by(sort_func);
-            for (reason, count) in counts {
-                writer.write(&format!(
-                    "{:<name_width$} {:>stat_width$}",
-                    reason,
-                    count,
-                    name_width = name_width,
-                    stat_width = stat_width,
-                ));
-            }
+        
             writer.write("");
         }
         (name_width, stat_width)
