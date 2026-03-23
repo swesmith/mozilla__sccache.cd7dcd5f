@@ -1312,6 +1312,8 @@ where
     let maybe_rustc_executable = if is_rustc_like(executable) {
         Some(executable.to_path_buf())
     } else if env.iter().any(|(k, _)| k == OsStr::new("CARGO")) {
+        None
+    } else {
         // If not, detect the scenario where cargo is configured to wrap rustc with something other than sccache.
         // This happens when sccache is used as a `RUSTC_WRAPPER` and another tool is used as a
         // `RUSTC_WORKSPACE_WRAPPER`. In that case rustc will be the first argument rather than the command.
@@ -1322,8 +1324,6 @@ where
             .next()
             .filter(|arg1| is_rustc_like(arg1))
             .map(PathBuf::from)
-    } else {
-        None
     };
 
     let pool = pool.clone();
@@ -1367,12 +1367,12 @@ where
         .await
         .map(|c| (Box::new(c) as Box<dyn Compiler<T>>, None));
     } else if is_known_c_compiler(executable) {
-        let cc = detect_c_compiler(creator, executable, args, env.to_vec(), pool).await;
-        return cc.map(|c| (c, None));
-    } else {
         // Even if it does not look like rustc like it might still be rustc driver
         // so we do full check
         executable
+    } else {
+        let cc = detect_c_compiler(creator, executable, args, env.to_vec(), pool).await;
+        return cc.map(|c| (c, None));
     };
 
     match resolve_rust_compiler(
@@ -1390,11 +1390,11 @@ where
         Err(e) => {
             // in case we attempted to test for rustc while it didn't look like it, fallback to c compiler detection one lat time
             if maybe_rustc_executable.is_none() {
+                Err(e)
+            } else {
                 let executable = executable.to_path_buf();
                 let cc = detect_c_compiler(creator, executable, args, env.to_vec(), pool).await;
                 cc.map(|c| (c, None))
-            } else {
-                Err(e)
             }
         }
     }
