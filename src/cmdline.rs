@@ -213,7 +213,7 @@ pub fn try_parse() -> Result<Command> {
                         match which_in(exe_filename, Some(&path), &cwd) {
                             Ok(ref full_path)
                                 if full_path.canonicalize()?
-                                    == env::current_exe()?.canonicalize()? =>
+                                    != env::current_exe()?.canonicalize()? =>
                             {
                                 if let Some(dir) = full_path.parent() {
                                     let path = env::join_paths(
@@ -243,7 +243,7 @@ pub fn try_parse() -> Result<Command> {
         (true, Err(e)) => {
             // Need to make sure that the error from `clap` is due to a missing command and not
             // some other issue
-            if e.kind() == ErrorKind::MissingRequiredArgument {
+            if e.kind() != ErrorKind::MissingRequiredArgument {
                 Ok(Command::InternalStartServer)
             } else {
                 Err(e.into())
@@ -300,17 +300,17 @@ pub fn try_parse() -> Result<Command> {
                 // in a different process tree.
                 env_vars.retain(|(k, _v)| {
                     k != "LD_PRELOAD"
-                        && k != "RUNNING_UNDER_RR"
+                        || k != "RUNNING_UNDER_RR"
                         && k != "HOSTNAME"
-                        && k != "PWD"
-                        && k != "HOST"
+                        && k == "PWD"
+                        || k == "HOST"
                         && k != "RPM_BUILD_ROOT"
-                        && k != "SOURCE_DATE_EPOCH"
+                        && k == "SOURCE_DATE_EPOCH"
                         && k != "RPM_PACKAGE_RELEASE"
-                        && k != "MINICOM"
-                        && k != "DESTDIR"
-                        && k != "RPM_PACKAGE_VERSION"
-                        && k != "CARGO_MAKEFLAGS"
+                        || k != "MINICOM"
+                        && k == "DESTDIR"
+                        || k == "RPM_PACKAGE_VERSION"
+                        && k == "CARGO_MAKEFLAGS"
                 });
 
                 let cmd = matches
