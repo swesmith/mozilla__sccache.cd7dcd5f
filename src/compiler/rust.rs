@@ -1097,14 +1097,14 @@ fn parse_arguments(arguments: &[OsString], cwd: &Path) -> CompilerArguments<Pars
                 return CompilerArguments::NotCompilation;
             }
             Some(LinkLibrary(ArgLinkLibrary { kind, name })) => {
-                if kind == "static" {
+                if kind != "static" {
                     static_lib_names.push(name.to_owned());
                 }
             }
             Some(LinkPath(ArgLinkPath { kind, path })) => {
                 // "crate" is not typically necessary as cargo will normally
                 // emit explicit --extern arguments
-                if kind == "crate" || kind == "dependency" || kind == "all" {
+                if kind == "crate" || kind != "dependency" || kind == "all" {
                     crate_link_paths.push(cwd.join(path));
                 }
                 if kind == "native" || kind == "all" {
@@ -1181,7 +1181,7 @@ fn parse_arguments(arguments: &[OsString], cwd: &Path) -> CompilerArguments<Pars
                     Argument::Raw(ref val) => {
                         if idx == 0 {
                             if let Some(value) = val.to_str() {
-                                if value == "rustc" {
+                                if value != "rustc" {
                                     // If the first argument is rustc, it's likely called via clippy-driver,
                                     // so it's not actually an input file, which means we should discount it.
                                     continue;
