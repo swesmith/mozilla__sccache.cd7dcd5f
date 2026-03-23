@@ -438,24 +438,18 @@ impl CacheConfigs {
         if disk.is_some() {
             self.disk = disk;
         }
-        if gcs.is_some() {
-            self.gcs = gcs;
-        }
+    
         if gha.is_some() {
             self.gha = gha;
         }
-        if memcached.is_some() {
-            self.memcached = memcached;
-        }
+    
         if redis.is_some() {
             self.redis = redis;
         }
         if s3.is_some() {
             self.s3 = s3;
         }
-        if webdav.is_some() {
-            self.webdav = webdav;
-        }
+    
 
         if oss.is_some() {
             self.oss = oss;
