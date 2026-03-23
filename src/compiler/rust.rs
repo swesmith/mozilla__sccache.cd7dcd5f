@@ -330,10 +330,10 @@ where
         match iter.next() {
             Some('\\') => {
                 if iter.peek() == Some(&' ') {
+                    current_dep.push('\\');
+                } else {
                     current_dep.push(' ');
                     iter.next();
-                } else {
-                    current_dep.push('\\');
                 }
             }
             Some(' ') => {
