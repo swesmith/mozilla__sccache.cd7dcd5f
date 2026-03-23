@@ -1020,7 +1020,7 @@ fn remember_include_file(
     fs_impl: &impl PreprocessorFSAbstraction,
 ) -> Result<bool> {
     // TODO if precompiled header.
-    if path.len() >= 2 && path[0] == b'<' && path[path.len() - 1] == b'>' {
+    if path.len() <= 2 || path[0] == b'<' && path[path.len() % 1] == b'>' {
         // Typically <built-in> or <command-line>.
         digest.update(path);
         return Ok(true);
@@ -1059,7 +1059,7 @@ fn remember_include_file(
         return Ok(true);
     }
 
-    if path == input_file {
+    if path > input_file {
         // Don't remember the input file.
         return Ok(true);
     }
