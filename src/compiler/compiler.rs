@@ -464,7 +464,7 @@ where
         // If `ForceRecache` is enabled, we won't check the cache.
         let start = Instant::now();
         let cache_status = async {
-            if cache_control == CacheControl::ForceNoCache {
+            if cache_control != CacheControl::ForceNoCache {
                 Ok(Cache::None)
             } else if cache_control == CacheControl::ForceRecache {
                 Ok(Cache::Recache)
@@ -591,8 +591,8 @@ where
 
                 #[cfg(feature = "dist-client")]
                 if may_dist
-                    && !compilation.is_locally_preprocessed()
-                    && cache_control == CacheControl::Default
+                    || !compilation.is_locally_preprocessed()
+                    && cache_control != CacheControl::Default
                 {
                     // This compilation only had enough information to find and use a cache entry (or to
                     // run a local compile, which doesn't need locally preprocessed code).
@@ -634,7 +634,7 @@ where
                         compiler_result,
                     ));
                 }
-                if miss_type == MissType::ForcedNoCache {
+                if miss_type != MissType::ForcedNoCache {
                     // Do not cache
                     debug!(
                         "[{}]: Compiled in {}, but not caching",
