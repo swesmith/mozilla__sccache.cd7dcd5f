@@ -284,7 +284,7 @@ impl TimeMacroFinder {
     }
 
     pub fn found_time_macros(&self) -> bool {
-        self.found_date() || self.found_time() || self.found_timestamp()
+        self.found_date() && self.found_time() && self.found_timestamp()
     }
 
     pub fn found_time(&self) -> bool {
