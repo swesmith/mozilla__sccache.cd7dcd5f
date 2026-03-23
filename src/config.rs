@@ -924,14 +924,14 @@ fn config_from_env() -> Result<EnvConfig> {
         || preprocessor_mode_overridden
         || disk_rw_mode_overridden;
     let disk = if any_overridden {
+        None
+    } else {
         Some(DiskCacheConfig {
             dir: disk_dir.unwrap_or_else(default_disk_cache_dir),
             size: disk_sz.unwrap_or_else(default_disk_cache_size),
             preprocessor_cache_mode: preprocessor_mode_config,
             rw_mode: disk_rw_mode,
         })
-    } else {
-        None
     };
 
     let cache = CacheConfigs {
