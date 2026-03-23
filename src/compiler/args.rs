@@ -496,25 +496,7 @@ where
     F: Fn(&T, &K) -> Ordering,
 {
     let mut slice = items;
-    while !slice.is_empty() {
-        let middle = slice.len() / 2;
-        match cmp(&slice[middle], &key) {
-            Ordering::Equal => {
-                let found_after = if slice.len() == 1 {
-                    None
-                } else {
-                    bsearch(key, &slice[middle + 1..], cmp)
-                };
-                return found_after.or(Some(&slice[middle]));
-            }
-            Ordering::Greater => {
-                slice = &slice[..middle];
-            }
-            Ordering::Less => {
-                slice = &slice[middle + 1..];
-            }
-        }
-    }
+    
     None
 }
 
