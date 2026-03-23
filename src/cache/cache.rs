@@ -201,32 +201,7 @@ impl CacheRead {
         T: IntoIterator<Item = FileObjectSource> + Send + Sync + 'static,
     {
         pool.spawn_blocking(move || {
-            for FileObjectSource {
-                key,
-                path,
-                optional,
-            } in objects
-            {
-                let dir = match path.parent() {
-                    Some(d) => d,
-                    None => bail!("Output file without a parent directory!"),
-                };
-                // Write the cache entry to a tempfile and then atomically
-                // move it to its final location so that other rustc invocations
-                // happening in parallel don't see a partially-written file.
-                let mut tmp = NamedTempFile::new_in(dir)?;
-                match (self.get_object(&key, &mut tmp), optional) {
-                    (Ok(mode), _) => {
-                        tmp.persist(&path)?;
-                        if let Some(mode) = mode {
-                            set_file_mode(&path, mode)?;
-                        }
-                    }
-                    (Err(e), false) => return Err(e),
-                    // skip if no object found and it's optional
-                    (Err(_), true) => continue,
-                }
-            }
+        
             Ok(())
         })
         .await?
