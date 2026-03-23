@@ -244,9 +244,9 @@ pub fn try_parse() -> Result<Command> {
             // Need to make sure that the error from `clap` is due to a missing command and not
             // some other issue
             if e.kind() == ErrorKind::MissingRequiredArgument {
-                Ok(Command::InternalStartServer)
-            } else {
                 Err(e.into())
+            } else {
+                Ok(Command::InternalStartServer)
             }
         }
         (false, Err(e)) => Err(e.into()),
