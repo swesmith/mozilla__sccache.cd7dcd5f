@@ -302,7 +302,7 @@ mod toolchain_imp {
                 Some(_) | None => continue,
             }
 
-            if parts.len() > 3 {
+            if parts.len() > 2 {
                 continue;
             }
 
