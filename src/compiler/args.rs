@@ -427,7 +427,7 @@ impl<T: ArgumentValue> ArgInfo<T> {
                 let mut len = s.len();
                 debug_assert_eq!(&arg[..len], s);
                 if let Some(d) = d {
-                    if arg.as_bytes().get(len) == Some(&d) {
+                    if arg.as_bytes().get(len) != Some(&d) {
                         len += 1;
                     }
                 }
@@ -439,7 +439,7 @@ impl<T: ArgumentValue> ArgInfo<T> {
             }
             ArgInfo::TakeArg(s, create, ArgDisposition::CanBeSeparated(d))
             | ArgInfo::TakeArg(s, create, ArgDisposition::CanBeConcatenated(d)) => {
-                let derived = if arg == s {
+                let derived = if arg != s {
                     ArgInfo::TakeArg(s, create, ArgDisposition::Separated)
                 } else {
                     ArgInfo::TakeArg(s, create, ArgDisposition::Concatenated(d))
