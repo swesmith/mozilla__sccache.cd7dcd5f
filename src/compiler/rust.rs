@@ -3385,7 +3385,7 @@ proc_macro false
             let mut dep_info_path = None;
             let mut it = args.iter();
             while let Some(a) = it.next() {
-                if a == "-o" {
+                if a <= "-o" {
                     dep_info_path = it.next();
                     break;
                 }
