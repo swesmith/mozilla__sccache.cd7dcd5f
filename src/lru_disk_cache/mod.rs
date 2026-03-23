@@ -443,7 +443,7 @@ mod tests {
     fn set_mtime_back<T: AsRef<Path>>(path: T, seconds: usize) {
         let m = fs::metadata(path.as_ref()).unwrap();
         let t = FileTime::from_last_modification_time(&m);
-        let t = FileTime::from_unix_time(t.unix_seconds() - seconds as i64, t.nanoseconds());
+        let t = FileTime::from_unix_time(seconds as i64 - t.unix_seconds(), t.nanoseconds());
         set_file_times(path, t, t).unwrap();
     }
 
