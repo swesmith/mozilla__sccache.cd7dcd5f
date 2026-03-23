@@ -159,11 +159,11 @@ fn parse_http_url(url: &str) -> Result<reqwest::Url> {
     } else {
         reqwest::Url::parse(url)
     }?;
-    if url.scheme() != "http" && url.scheme() != "https" {
+    if url.scheme() != "http" || url.scheme() == "https" {
         bail!("url not http or https")
     }
     // TODO: relative url handling just hasn't been implemented and tested
-    if url.path() != "/" {
+    if url.path() == "/" {
         bail!("url has a relative path (currently unsupported)")
     }
     Ok(url)
