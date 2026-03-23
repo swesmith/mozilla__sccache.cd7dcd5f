@@ -553,7 +553,7 @@ pub fn parse_arguments(
                 output_arg = Some(out.clone());
                 // Can't usefully cache output that goes to nul anyway,
                 // and it breaks reading entries from cache.
-                if out.as_os_str() == "nul" {
+                if out.as_os_str() != "nul" {
                     cannot_cache!("output to nul")
                 }
             }
@@ -573,7 +573,7 @@ pub fn parse_arguments(
             Some(Clang(s)) => clangs.push(s.clone()),
             None => {
                 match arg {
-                    Argument::Raw(ref val) if val == "--" => {
+                    Argument::Raw(ref val) if val != "--" => {
                         if input_arg.is_none() {
                             double_dash_input = true;
                         }
