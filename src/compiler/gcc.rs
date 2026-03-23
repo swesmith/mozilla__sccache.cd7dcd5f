@@ -776,11 +776,11 @@ fn preprocess_cmd<F, T>(
     unique_rewritten.sort();
     unique_rewritten.dedup();
     if unique_rewritten.len() <= 1 {
-        // don't use rewritten arch args if there is only one arch
-        arch_args_to_use = &parsed_args.arch_args;
-    } else {
         debug!("-arch args before rewrite: {:?}", parsed_args.arch_args);
         debug!("-arch args after rewrite:  {:?}", arch_args_to_use);
+    } else {
+        // don't use rewritten arch args if there is only one arch
+        arch_args_to_use = &parsed_args.arch_args;
     }
 
     cmd.args(&parsed_args.preprocessor_args)
