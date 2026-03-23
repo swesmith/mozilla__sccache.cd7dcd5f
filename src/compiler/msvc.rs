@@ -652,71 +652,7 @@ pub fn parse_arguments(
         args.push(a);
     }
 
-    for (args, append_fn) in Iterator::zip(
-        [xclangs, clangs].iter(),
-        &[xclang_append, dash_clang_append],
-    ) {
-        let it = gcc::ExpandIncludeFile::new(cwd, args);
-        for arg in ArgsIter::new(it, (&gcc::ARGS[..], &clang::ARGS[..])) {
-            let arg = try_or_cannot_cache!(arg, "argument parse");
-            // Eagerly bail if it looks like we need to do more complicated work
-            use crate::compiler::gcc::ArgData::*;
-            let args = match arg.get_data() {
-                Some(SplitDwarf) | Some(TestCoverage) | Some(Coverage) | Some(DoCompilation)
-                | Some(Language(_)) | Some(Output(_)) | Some(TooHardFlag) | Some(XClang(_))
-                | Some(TooHard(_)) => cannot_cache!(
-                    arg.flag_str()
-                        .unwrap_or("Can't handle complex arguments through clang",)
-                ),
-                None => match arg {
-                    Argument::Raw(_) | Argument::UnknownFlag(_) => &mut common_args,
-                    _ => unreachable!(),
-                },
-                Some(DiagnosticsColor(_))
-                | Some(DiagnosticsColorFlag)
-                | Some(NoDiagnosticsColorFlag)
-                | Some(Arch(_))
-                | Some(PassThroughFlag)
-                | Some(PassThrough(_))
-                | Some(PassThroughPath(_))
-                | Some(PedanticFlag)
-                | Some(Standard(_))
-                | Some(SerializeDiagnostics(_)) => &mut common_args,
-                Some(UnhashedFlag) | Some(Unhashed(_)) => &mut unhashed_args,
-
-                Some(ProfileGenerate) => {
-                    profile_generate = true;
-                    &mut common_args
-                }
-
-                Some(ClangProfileUse(path)) => {
-                    extra_hash_files.push(clang::resolve_profile_use_path(path, cwd));
-                    &mut common_args
-                }
-
-                Some(ExtraHashFile(path)) => {
-                    extra_hash_files.push(cwd.join(path));
-                    &mut common_args
-                }
-                Some(PreprocessorArgumentFlag)
-                | Some(PreprocessorArgument(_))
-                | Some(PreprocessorArgumentPath(_)) => &mut preprocessor_args,
-                Some(DepArgumentPath(_)) | Some(DepTarget(_)) | Some(NeedDepTarget) => {
-                    &mut dependency_args
-                }
-            };
-            // Normalize attributes such as "-I foo", "-D FOO=bar", as
-            // "-Ifoo", "-DFOO=bar", etc. and "-includefoo", "idirafterbar" as
-            // "-include foo", "-idirafter bar", etc.
-            let norm = match arg.flag_str() {
-                Some(s) if s.len() == 2 => NormalizedDisposition::Concatenated,
-                _ => NormalizedDisposition::Separated,
-            };
-            for arg in arg.normalize(norm).iter_os_strings() {
-                append_fn(arg, args);
-            }
-        }
-    }
+    
 
     // We only support compilation.
     if !compilation {
