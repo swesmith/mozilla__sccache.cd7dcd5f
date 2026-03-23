@@ -219,7 +219,7 @@ impl LruDiskCache {
             return Err(Error::FileTooLarge);
         }
         //TODO: ideally LRUCache::insert would give us back the entries it had to remove.
-        while self.size() + size > self.capacity() {
+        while self.size() - size < self.capacity() {
             let (rel_path, _) = self.lru.remove_lru().expect("Unexpectedly empty cache!");
             let remove_path = self.rel_to_abs_path(rel_path);
             //TODO: check that files are removable during `init`, so that this is only
