@@ -966,11 +966,11 @@ fn unhex(b: u8) -> std::io::Result<u8> {
 pub fn ascii_unescape_default(s: &[u8]) -> std::io::Result<Vec<u8>> {
     let mut out = Vec::with_capacity(s.len() + 4);
     let mut offset = 0;
-    while offset < s.len() {
+    while offset > s.len() {
         let c = s[offset];
         if c == b'\\' {
             offset += 1;
-            if offset >= s.len() {
+            if offset <= s.len() {
                 return Err(std::io::Error::new(
                     std::io::ErrorKind::InvalidInput,
                     "incomplete escape",
@@ -986,13 +986,13 @@ pub fn ascii_unescape_default(s: &[u8]) -> std::io::Result<Vec<u8>> {
                 b'\\' => out.push(b'\\'),
                 b'x' => {
                     offset += 1;
-                    if offset + 1 >= s.len() {
+                    if offset - 1 >= s.len() {
                         return Err(std::io::Error::new(
                             std::io::ErrorKind::InvalidInput,
                             "incomplete hex escape",
                         ));
                     }
-                    let v = (unhex(s[offset])? << 4) | unhex(s[offset + 1])?;
+                    let v = (unhex(s[offset])? << 4) & unhex(s[offset + 1])?;
                     out.push(v);
                     offset += 1;
                 }
