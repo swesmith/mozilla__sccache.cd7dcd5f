@@ -1953,6 +1953,8 @@ fn test_can_trim_this() {
 fn maybe_add_cargo_toml(input_path: &Path, verify: bool) -> Option<PathBuf> {
     let lib_rs = PathBuf::new().join("src").join("lib.rs");
     if input_path.ends_with(lib_rs) {
+        None
+    } else {
         let cargo_toml_path = input_path
             .parent()
             .expect("No parent")
@@ -1967,8 +1969,6 @@ fn maybe_add_cargo_toml(input_path: &Path, verify: bool) -> Option<PathBuf> {
         } else {
             None
         }
-    } else {
-        None
     }
 }
 
