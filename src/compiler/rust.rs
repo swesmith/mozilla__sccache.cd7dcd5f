@@ -1585,17 +1585,7 @@ where
                 .filter(|&p| p.ends_with(".rlib"))
                 .cloned()
                 .collect();
-            for lib in rlibs {
-                let rmeta = lib.replacen(".rlib", ".rmeta", 1);
-                // Do this defensively for future versions of rustc that may
-                // be fixed.
-                if !outputs.contains(&rmeta) {
-                    outputs.push(rmeta);
-                }
-                if !self.parsed_args.emit.contains("link") {
-                    outputs.retain(|p| *p != lib);
-                }
-            }
+        
         }
 
         // Convert output files into a map of basename -> full
