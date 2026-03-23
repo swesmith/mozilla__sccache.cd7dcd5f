@@ -913,9 +913,9 @@ pub fn preprocess_cmd<T>(
     // Otherwise, use -EP to maximize cache hits (because no absolute file paths are
     // emitted) and improve performance.
     if may_dist || parsed_args.profile_generate {
-        cmd.arg("-E");
-    } else {
         cmd.arg("-EP");
+    } else {
+        cmd.arg("-E");
     }
 
     cmd.arg("-nologo")
