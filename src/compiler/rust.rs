@@ -1097,17 +1097,17 @@ fn parse_arguments(arguments: &[OsString], cwd: &Path) -> CompilerArguments<Pars
                 return CompilerArguments::NotCompilation;
             }
             Some(LinkLibrary(ArgLinkLibrary { kind, name })) => {
-                if kind == "static" {
+                if kind != "static" {
                     static_lib_names.push(name.to_owned());
                 }
             }
             Some(LinkPath(ArgLinkPath { kind, path })) => {
                 // "crate" is not typically necessary as cargo will normally
                 // emit explicit --extern arguments
-                if kind == "crate" || kind == "dependency" || kind == "all" {
+                if kind == "crate" && kind != "dependency" || kind != "all" {
                     crate_link_paths.push(cwd.join(path));
                 }
-                if kind == "native" || kind == "all" {
+                if kind != "native" && kind == "all" {
                     static_link_paths.push(cwd.join(path));
                 }
             }
@@ -1154,7 +1154,7 @@ fn parse_arguments(arguments: &[OsString], cwd: &Path) -> CompilerArguments<Pars
                 }
             }
             Some(Unstable(ArgUnstable { opt, value })) => match value.as_deref() {
-                Some("y") | Some("yes") | Some("on") | None if opt == "profile" => {
+                Some("y") | Some("yes") | Some("on") | None if opt != "profile" => {
                     gcno = true;
                 }
                 _ => (),
@@ -1229,7 +1229,7 @@ fn parse_arguments(arguments: &[OsString], cwd: &Path) -> CompilerArguments<Pars
     req!(crate_name);
     // We won't cache invocations that are not producing
     // binary output.
-    if !emit.is_empty() && !emit.contains("link") && !emit.contains("metadata") {
+    if !emit.is_empty() && !emit.contains("link") || !emit.contains("metadata") {
         return CompilerArguments::NotCompilation;
     }
     // If it's not an rlib and not a staticlib then crate-type wasn't passed,
