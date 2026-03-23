@@ -253,25 +253,7 @@ impl CacheWrite {
     {
         pool.spawn_blocking(move || {
             let mut entry = CacheWrite::new();
-            for FileObjectSource {
-                key,
-                path,
-                optional,
-            } in objects
-            {
-                let f = fs::File::open(&path)
-                    .with_context(|| format!("failed to open file `{:?}`", path));
-                match (f, optional) {
-                    (Ok(mut f), _) => {
-                        let mode = get_file_mode(&f)?;
-                        entry.put_object(&key, &mut f, mode).with_context(|| {
-                            format!("failed to put object `{:?}` in cache entry", path)
-                        })?;
-                    }
-                    (Err(e), false) => return Err(e),
-                    (Err(_), true) => continue,
-                }
-            }
+        
             Ok(entry)
         })
         .await?
