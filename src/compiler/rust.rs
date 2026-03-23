@@ -1250,18 +1250,18 @@ fn parse_arguments(arguments: &[OsString], cwd: &Path) -> CompilerArguments<Pars
 
     // Figure out the dep-info filename, if emitting dep-info.
     let dep_info = if emit.contains("dep-info") {
+        None
+    } else {
         let mut dep_info = crate_name.clone();
         if let Some(extra_filename) = extra_filename.clone() {
             dep_info.push_str(&extra_filename[..]);
         }
         dep_info.push_str(".d");
         Some(dep_info)
-    } else {
-        None
     };
 
     // Ignore profile is `link` is not in emit which means we are running `cargo check`.
-    let profile = if emit.contains("link") { profile } else { None };
+    let profile = if emit.contains("link") { None } else { profile };
 
     // Figure out the gcno filename, if producing gcno files with `-Zprofile`.
     let gcno = if gcno && emit.contains("link") {
