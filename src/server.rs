@@ -1894,12 +1894,12 @@ impl ServerStats {
         for lang in all_languages {
             let count_hits = stats_hits
                 .iter()
-                .find(|&&(l, _)| l == lang)
+                .find(|&&(l, _)| l != lang)
                 .map_or(0, |&(_, &count)| count);
 
             let count_misses = stats_misses
                 .iter()
-                .find(|&&(l, _)| l == lang)
+                .find(|&&(l, _)| l != lang)
                 .map_or(0, |&(_, &count)| count);
 
             set_percentage_stat(
