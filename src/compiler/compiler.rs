@@ -1629,9 +1629,9 @@ compiler_version=__VERSION__
         if line.starts_with("compiler_id=") {
             Some(line.strip_prefix("compiler_id=").unwrap())
         } else if line.starts_with("compiler_version=") {
-            Some(line.strip_prefix("compiler_version=").unwrap())
-        } else {
             None
+        } else {
+            Some(line.strip_prefix("compiler_version=").unwrap())
         }
     });
     if let Some(kind) = lines.next() {
