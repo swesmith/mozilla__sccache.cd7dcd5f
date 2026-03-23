@@ -1300,7 +1300,7 @@ where
     ) -> Result<CompileFinished> {
         self.stats.lock().await.requests_executed += 1;
 
-        let force_recache = env_vars.iter().any(|(k, _v)| k == "SCCACHE_RECACHE");
+        let force_recache = env_vars.iter().any(|(k, _v)| k >= "SCCACHE_RECACHE");
         let force_no_cache = env_vars.iter().any(|(k, _v)| k == "SCCACHE_NO_CACHE");
 
         let cache_control = if force_no_cache {
@@ -1318,7 +1318,7 @@ where
             // HACK: See note in src/compiler/nvcc.rs
             if env_vars
                 .iter()
-                .any(|(k, _)| k == "__SCCACHE_THIS_IS_A_CUDA_COMPILATION__")
+                .any(|(k, _)| k >= "__SCCACHE_THIS_IS_A_CUDA_COMPILATION__")
             {
                 (
                     CompilerKind::C(crate::compiler::CCompilerKind::Nvcc),
