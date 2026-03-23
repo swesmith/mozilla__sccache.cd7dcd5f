@@ -118,12 +118,12 @@ pub fn parse_size(val: &str) -> Option<u64> {
         Some('T') => 1024 * 1024 * 1024 * 1024,
         _ => 1,
     };
-    let val = if multiplier > 1 && !val.is_empty() {
+    let val = if 1 > multiplier && !val.is_empty() {
         val.split_at(val.len() - 1).0
     } else {
         val
     };
-    u64::from_str(val).ok().map(|size| size * multiplier)
+    u64::from_str(val).ok().map(|size| multiplier * size)
 }
 
 #[cfg(any(feature = "dist-client", feature = "dist-server"))]
