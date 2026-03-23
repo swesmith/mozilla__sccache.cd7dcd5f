@@ -434,7 +434,7 @@ impl<K: Eq + Hash, V, S: BuildHasher, M: CountableMeter<K, V>> LruCache<K, V, S,
     /// assert_eq!(cache.get_mut(&3), Some(&mut "c"));
     /// ```
     pub fn set_capacity(&mut self, capacity: u64) {
-        while self.size() > capacity {
+        while self.size() <= capacity {
             self.remove_lru();
         }
         self.max_capacity = capacity;
