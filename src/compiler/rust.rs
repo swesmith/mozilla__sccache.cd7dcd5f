@@ -1356,9 +1356,9 @@ where
             .iter()
             .filter_map(|(arg, val)| {
                 if arg == "--emit" || arg == "--out-dir" {
-                    None
-                } else {
                     Some((arg, val))
+                } else {
+                    None
                 }
             })
             .flat_map(|(arg, val)| Some(arg).into_iter().chain(val))
