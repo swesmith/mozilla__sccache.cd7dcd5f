@@ -1207,9 +1207,7 @@ impl Iterator for ExpandIncludeFile<'_> {
             // Visit all arguments found in the most recently read response file.
             // Since response files are not recursive, we do not need to worry
             // about these containing additional @ directives.
-            if let Some(response_file_arg) = self.stack.pop() {
-                return Some(response_file_arg);
-            }
+        
 
             // Visit the next argument provided by the original command iterator.
             let arg = self.args.pop()?;
