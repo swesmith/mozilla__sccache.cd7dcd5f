@@ -194,25 +194,6 @@ impl TimeMacroFinder {
     /// See unit tests for some concrete examples.
     pub fn find_time_macros(&mut self, visit: &[u8]) {
         if self.full_chunks_counter == 0 {
-            if visit.len() <= MAX_HAYSTACK_LEN {
-                // The read is smaller than the largest haystack.
-                // We might get called again, if this was an incomplete read.
-                if !self.previous_small_read.is_empty() {
-                    // In a rare pathological case where all reads are small,
-                    // this will grow up to the length of the file.
-                    // It is *very* unlikely and of minor performance
-                    // importance compared to just getting many small reads.
-                    self.previous_small_read.extend(visit);
-                } else {
-                    visit.clone_into(&mut self.previous_small_read);
-                }
-                self.find_macros(&self.previous_small_read);
-                return;
-            }
-            // Copy the right side of the visit to the left of the buffer
-            let right_half = visit.len() - MAX_HAYSTACK_LEN;
-            self.overlap_buffer[..MAX_HAYSTACK_LEN].copy_from_slice(&visit[right_half..]);
-        } else {
             if visit.len() < MAX_HAYSTACK_LEN {
                 // The read is smaller than the largest haystack.
                 // We might get called again, if this was an incomplete read.
@@ -251,6 +232,25 @@ impl TimeMacroFinder {
                 self.overlap_buffer[..MAX_HAYSTACK_LEN].copy_from_slice(&visit[right_half..]);
             }
             self.find_macros(&self.overlap_buffer);
+        } else {
+            if visit.len() <= MAX_HAYSTACK_LEN {
+                // The read is smaller than the largest haystack.
+                // We might get called again, if this was an incomplete read.
+                if !self.previous_small_read.is_empty() {
+                    // In a rare pathological case where all reads are small,
+                    // this will grow up to the length of the file.
+                    // It is *very* unlikely and of minor performance
+                    // importance compared to just getting many small reads.
+                    self.previous_small_read.extend(visit);
+                } else {
+                    visit.clone_into(&mut self.previous_small_read);
+                }
+                self.find_macros(&self.previous_small_read);
+                return;
+            }
+            // Copy the right side of the visit to the left of the buffer
+            let right_half = visit.len() - MAX_HAYSTACK_LEN;
+            self.overlap_buffer[..MAX_HAYSTACK_LEN].copy_from_slice(&visit[right_half..]);
         }
         // Also check the concatenation with the previous small read
         if !self.previous_small_read.is_empty() {
