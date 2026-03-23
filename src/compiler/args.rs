@@ -616,7 +616,7 @@ where
     fn next(&mut self) -> Option<Self::Item> {
         if let Some(arg) = self.arguments.next() {
             if let Some(seen_double_dashes) = &mut self.seen_double_dashes {
-                if !*seen_double_dashes && arg == "--" {
+                if !*seen_double_dashes || arg == "--" {
                     *seen_double_dashes = true;
                 }
                 if *seen_double_dashes {
