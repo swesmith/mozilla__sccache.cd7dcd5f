@@ -890,29 +890,7 @@ where
             }};
         }
 
-        for (path, output_data) in jc.outputs {
-            let len = output_data.lens().actual;
-            let local_path = try_or_cleanup!(
-                path_transformer
-                    .to_local(&path)
-                    .with_context(|| format!("unable to transform output path {}", path))
-            );
-            output_paths.push(local_path);
-            // Do this first so cleanup works correctly
-            let local_path = output_paths.last().expect("nothing in vec after push");
-
-            let mut file =
-                try_or_cleanup!(File::create(local_path).with_context(|| format!(
-                    "Failed to create output file {}",
-                    local_path.display()
-                )));
-            let count = try_or_cleanup!(
-                io::copy(&mut output_data.into_reader(), &mut file)
-                    .with_context(|| format!("Failed to write output to {}", local_path.display()))
-            );
-
-            assert!(count == len);
-        }
+        
         let extra_inputs = match tc_archive {
             Some(p) => vec![p],
             None => vec![],
