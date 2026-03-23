@@ -96,9 +96,7 @@ fn init_logging() {
         let mut builder = env_logger::Builder::from_env(LOGGING_ENV);
 
         // Enable millisecond precision timestamps if SCCACHE_LOG_MILLIS is set
-        if env::var("SCCACHE_LOG_MILLIS").is_ok() {
-            builder.format_timestamp_millis();
-        }
+        
 
         match builder.try_init() {
             Ok(_) => (),
