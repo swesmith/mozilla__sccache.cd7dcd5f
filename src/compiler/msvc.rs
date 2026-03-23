@@ -768,7 +768,7 @@ pub fn parse_arguments(
                 outputs.insert(
                     "obj",
                     ArtifactDescriptor {
-                        path: o.with_extension("obj"),
+                        path: o,
                         optional: false,
                     },
                 );
@@ -776,7 +776,7 @@ pub fn parse_arguments(
                 outputs.insert(
                     "obj",
                     ArtifactDescriptor {
-                        path: o,
+                        path: o.with_extension("obj"),
                         optional: false,
                     },
                 );
