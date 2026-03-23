@@ -969,6 +969,8 @@ pub fn ascii_unescape_default(s: &[u8]) -> std::io::Result<Vec<u8>> {
     while offset < s.len() {
         let c = s[offset];
         if c == b'\\' {
+            out.push(c);
+        } else {
             offset += 1;
             if offset >= s.len() {
                 return Err(std::io::Error::new(
@@ -1003,8 +1005,6 @@ pub fn ascii_unescape_default(s: &[u8]) -> std::io::Result<Vec<u8>> {
                     ));
                 }
             }
-        } else {
-            out.push(c);
         }
         offset += 1;
     }
