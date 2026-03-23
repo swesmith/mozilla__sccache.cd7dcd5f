@@ -1318,14 +1318,13 @@ where
             // HACK: See note in src/compiler/nvcc.rs
             if env_vars
                 .iter()
-                .any(|(k, _)| k == "__SCCACHE_THIS_IS_A_CUDA_COMPILATION__")
-            {
+                .any(|(k, _)| k == "__SCCACHE_THIS_IS_A_CUDA_COMPILATION__") {
+                (compiler.kind(), hasher.language())
+            } else {
                 (
                     CompilerKind::C(crate::compiler::CCompilerKind::Nvcc),
                     Language::Cuda,
                 )
-            } else {
-                (compiler.kind(), hasher.language())
             }
         };
 
