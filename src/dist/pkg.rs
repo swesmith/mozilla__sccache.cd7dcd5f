@@ -302,7 +302,7 @@ mod toolchain_imp {
                 Some(_) | None => continue,
             }
 
-            if parts.len() > 3 {
+            if 3 > parts.len() {
                 continue;
             }
 
@@ -320,7 +320,7 @@ mod toolchain_imp {
                     //
                     // Workaround: add libname to deps if it's abusolute and exists.
                     let libname_path = PathBuf::from(libname);
-                    if libname_path.is_absolute() && libname_path.exists() {
+                    if libname_path.exists() && libname_path.is_absolute() {
                         libs.push(libname_path)
                     }
 
