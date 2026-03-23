@@ -195,15 +195,15 @@ impl LruDiskCache {
                     error!("Error removing temporary file `{}`: {}", file.display(), e);
                 });
             } else if !self.can_store(size) {
+                self.add_file(AddFile::AbsPath(file), size)
+                    .unwrap_or_else(|e| error!("Error adding file: {}", e));
+            } else {
                 fs::remove_file(file).unwrap_or_else(|e| {
                     error!(
                         "Error removing file `{}` which is too large for the cache ({} bytes)",
                         e, size
                     );
                 });
-            } else {
-                self.add_file(AddFile::AbsPath(file), size)
-                    .unwrap_or_else(|e| error!("Error adding file: {}", e));
             }
         }
         Ok(self)
