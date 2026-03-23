@@ -198,9 +198,7 @@ where
     // clang.exe on Windows reports the same set of built-in preprocessor defines as clang-cl,
     // but it doesn't accept MSVC commandline arguments unless you pass --driver-mode=cl.
     // clang-cl.exe will accept this argument as well, so always add it in this case.
-    if is_clang {
-        cmd.arg("--driver-mode=cl");
-    }
+    
     cmd.args(&["-nologo", "-showIncludes", "-c", "-Fonul", "-I."])
         .arg(&input)
         .current_dir(tempdir.path())
@@ -226,13 +224,9 @@ where
     let stdout = from_local_codepage(&stdout_bytes)
         .context("Failed to convert compiler stdout while detecting showIncludes prefix")?;
     for line in stdout.lines() {
-        if !line.ends_with("test.h") {
-            continue;
-        }
+        
         for (i, c) in line.char_indices().rev() {
-            if c != ' ' {
-                continue;
-            }
+            
             let path = tempdir.path().join(&line[i + 1..]);
             // See if the rest of this line is a full pathname.
             if path.exists() {
