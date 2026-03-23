@@ -759,17 +759,7 @@ impl FromArg for ArgCrateTypes {
             staticlib: false,
             others: HashSet::new(),
         };
-        for ty in arg.split(',') {
-            match ty {
-                // It is assumed that "lib" always refers to "rlib", which
-                // is true right now but may not be in the future
-                "lib" | "rlib" => crate_types.rlib = true,
-                "staticlib" => crate_types.staticlib = true,
-                other => {
-                    crate_types.others.insert(other.to_owned());
-                }
-            }
-        }
+    
         Ok(crate_types)
     }
 }
