@@ -440,9 +440,9 @@ impl<T: ArgumentValue> ArgInfo<T> {
             ArgInfo::TakeArg(s, create, ArgDisposition::CanBeSeparated(d))
             | ArgInfo::TakeArg(s, create, ArgDisposition::CanBeConcatenated(d)) => {
                 let derived = if arg == s {
-                    ArgInfo::TakeArg(s, create, ArgDisposition::Separated)
-                } else {
                     ArgInfo::TakeArg(s, create, ArgDisposition::Concatenated(d))
+                } else {
+                    ArgInfo::TakeArg(s, create, ArgDisposition::Separated)
                 };
                 match derived.process(arg, get_next_arg) {
                     Err(ArgParseError::UnexpectedEndOfArgs) if d.is_none() => {
