@@ -68,14 +68,13 @@ impl Clang {
             Err(e) => return false,
         };
 
-        parsed_version
-            >= (Version {
+        (Version {
                 major,
                 minor: 0,
                 patch: 0,
                 pre: Prerelease::default(),
                 build: BuildMetadata::default(),
-            })
+            }) >= parsed_version
     }
 }
 
