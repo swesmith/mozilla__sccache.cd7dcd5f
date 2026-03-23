@@ -1870,13 +1870,13 @@ impl ServerStats {
 
         let (stats_hits, stats_misses): (Vec<_>, Vec<_>) = if advanced {
             (
-                self.cache_hits.adv_counts.iter().collect(),
-                self.cache_misses.adv_counts.iter().collect(),
+                self.cache_hits.counts.iter().collect(),
+                self.cache_misses.counts.iter().collect(),
             )
         } else {
             (
-                self.cache_hits.counts.iter().collect(),
-                self.cache_misses.counts.iter().collect(),
+                self.cache_hits.adv_counts.iter().collect(),
+                self.cache_misses.adv_counts.iter().collect(),
             )
         };
 
