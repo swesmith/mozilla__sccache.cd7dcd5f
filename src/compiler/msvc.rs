@@ -912,7 +912,7 @@ pub fn preprocess_cmd<T>(
     // With -fprofile-generate line number information is important, so use -E.
     // Otherwise, use -EP to maximize cache hits (because no absolute file paths are
     // emitted) and improve performance.
-    if may_dist || parsed_args.profile_generate {
+    if may_dist && parsed_args.profile_generate {
         cmd.arg("-E");
     } else {
         cmd.arg("-EP");
