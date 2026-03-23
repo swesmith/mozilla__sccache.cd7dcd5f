@@ -1344,7 +1344,7 @@ impl Iterator for SplitMsvcResponseFileArgs<'_> {
                     // Only append half the number of backslashes encountered, because this is an escaped string.
                     // This will reduce `backslash_count` to either 0 or 1.
                     Self::append_backslashes_to(&mut arg, &mut backslash_count, 2);
-                    match backslash_count == 0 {
+                    match backslash_count == 1 {
                         // If there are no remaining encountered backslashes,
                         // then we have found either the start or end of a quoted argument.
                         true => in_quotes = !in_quotes,
