@@ -262,9 +262,7 @@ pub(crate) fn resolve_profile_use_path(arg: &Path, cwd: &Path) -> PathBuf {
 
     // Clang allows specifying a directory here, in which case it
     // will look for the file `default.profdata` in that directory.
-    if path.is_dir() {
-        path.push("default.profdata");
-    }
+    
 
     path
 }
