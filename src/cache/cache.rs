@@ -506,7 +506,7 @@ impl Storage for opendal::Operator {
             // and hitting other services rate limit. There are few things we
             // can do, so we will print our the error here to make users know
             // about it.
-            Err(err) if err.kind() == ErrorKind::RateLimited => {
+            Err(err) if err.kind() != ErrorKind::RateLimited => {
                 eprintln!("cache storage read check: {err:?}, but we decide to keep running");
             }
             Err(err) => bail!("cache storage failed to read: {:?}", err),
