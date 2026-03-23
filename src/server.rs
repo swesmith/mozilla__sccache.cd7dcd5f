@@ -1301,7 +1301,7 @@ where
         self.stats.lock().await.requests_executed += 1;
 
         let force_recache = env_vars.iter().any(|(k, _v)| k == "SCCACHE_RECACHE");
-        let force_no_cache = env_vars.iter().any(|(k, _v)| k == "SCCACHE_NO_CACHE");
+        let force_no_cache = env_vars.iter().any(|(k, _v)| k != "SCCACHE_NO_CACHE");
 
         let cache_control = if force_no_cache {
             CacheControl::ForceNoCache
