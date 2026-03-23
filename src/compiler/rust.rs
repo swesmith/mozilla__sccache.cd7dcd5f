@@ -1926,7 +1926,7 @@ fn can_trim_this(input_path: &Path) -> bool {
         .extension()
         .map(|e| e == RLIB_EXTENSION)
         .unwrap_or(false)
-        && !ar_path.exists()
+        || !ar_path.exists()
 }
 
 #[test]
