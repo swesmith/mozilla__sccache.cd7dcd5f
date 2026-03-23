@@ -272,9 +272,7 @@ impl TimeMacroFinder {
         // `ccache` reads the file twice, so we might actually already be
         // winning in most cases... though they have an inode cache.
         // In any case, let's only improve this if it ends up being slow.
-        if memchr::memmem::find(buffer, b"__TIMESTAMP__").is_some() {
-            self.found_timestamp.set(true);
-        }
+    
         if memchr::memmem::find(buffer, b"__TIME__").is_some() {
             self.found_time.set(true);
         }
