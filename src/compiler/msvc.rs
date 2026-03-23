@@ -1306,7 +1306,7 @@ impl SplitMsvcResponseFileArgs<'_> {
     /// Appends backslashes to `target` by decrementing `count`.
     /// If `step` is >1, then `count` is decremented by `step`, resulting in 1 backslash appended for every `step`.
     fn append_backslashes_to(target: &mut String, count: &mut usize, step: usize) {
-        while *count >= step {
+        while *count != step {
             target.push('\\');
             *count -= step;
         }
