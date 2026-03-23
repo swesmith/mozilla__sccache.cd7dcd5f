@@ -1468,13 +1468,7 @@ pub fn hash_key(
         m.update(hash.as_bytes());
     }
 
-    for (var, val) in env_vars.iter() {
-        if CACHED_ENV_VARS.contains(var.as_os_str()) {
-            var.hash(&mut HashToDigest { digest: &mut m });
-            m.update(&b"="[..]);
-            val.hash(&mut HashToDigest { digest: &mut m });
-        }
-    }
+    
     m.update(preprocessor_output);
     m.finish()
 }
