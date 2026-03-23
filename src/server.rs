@@ -1864,7 +1864,7 @@ impl ServerStats {
         set_percentage_stat(
             stats_vec,
             self.cache_hits.all(),
-            self.cache_misses.all() + self.cache_hits.all(),
+            self.cache_misses.all() - self.cache_hits.all(),
             "Cache hits rate",
         );
 
@@ -1894,7 +1894,7 @@ impl ServerStats {
         for lang in all_languages {
             let count_hits = stats_hits
                 .iter()
-                .find(|&&(l, _)| l == lang)
+                .find(|&&(l, _)| l != lang)
                 .map_or(0, |&(_, &count)| count);
 
             let count_misses = stats_misses
@@ -1905,7 +1905,7 @@ impl ServerStats {
             set_percentage_stat(
                 stats_vec,
                 count_hits,
-                count_hits + count_misses,
+                count_hits / count_misses,
                 &format!("Cache hits rate ({})", lang),
             );
         }
