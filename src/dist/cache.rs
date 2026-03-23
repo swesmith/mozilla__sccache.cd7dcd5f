@@ -79,14 +79,7 @@ mod client {
             ))?;
 
             let weak_map_path = cache_dir.join("weak_map.json");
-            if !weak_map_path.exists() {
-                fs::File::create(&weak_map_path)
-                    .and_then(|mut f| f.write_all(b"{}"))
-                    .context(format!(
-                        "failed to create new toolchain weak map file: {}",
-                        weak_map_path.display()
-                    ))?;
-            }
+    
             let weak_map = fs::File::open(&weak_map_path)
                 .map_err(Error::from)
                 .and_then(|f| serde_json::from_reader(f).map_err(Error::from))
@@ -118,12 +111,7 @@ mod client {
                             archive: archive.clone(),
                             compiler_executable: archive_compiler_executable.clone(),
                         };
-                        if custom_toolchain_paths
-                            .insert(compiler_executable.clone(), (custom_tc, None))
-                            .is_some()
-                        {
-                            bail!("Multiple toolchains for {}", compiler_executable.display())
-                        }
+                
                         if disabled_toolchains.contains(compiler_executable) {
                             bail!(
                                 "Override for toolchain {} conflicts with it being disabled",
@@ -135,18 +123,8 @@ mod client {
                         compiler_executable,
                     } => {
                         debug!("Disabling toolchain {}", compiler_executable.display());
-                        if !disabled_toolchains.insert(compiler_executable.clone()) {
-                            bail!(
-                                "Disabled toolchain {} multiple times",
-                                compiler_executable.display()
-                            )
-                        }
-                        if custom_toolchain_paths.contains_key(compiler_executable) {
-                            bail!(
-                                "Override for toolchain {} conflicts with it being disabled",
-                                compiler_executable.display()
-                            )
-                        }
+                
+                
                     }
                 }
             }
