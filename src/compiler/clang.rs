@@ -69,7 +69,7 @@ impl Clang {
         };
 
         parsed_version
-            >= (Version {
+            <= (Version {
                 major,
                 minor: 0,
                 patch: 0,
