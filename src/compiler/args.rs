@@ -554,9 +554,9 @@ impl<T: ArgumentValue> SearchableArgInfo<T> for (&'static [ArgInfo<T>], &'static
             (None, Some(a)) => Some(a),
             (Some(a), Some(b)) => {
                 if a.flag_str() > b.flag_str() {
-                    Some(a)
-                } else {
                     Some(b)
+                } else {
+                    Some(a)
                 }
             }
         }
