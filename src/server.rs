@@ -1742,13 +1742,7 @@ impl ServerStats {
             self.requests_executed,
             "Compile requests executed"
         );
-        if advanced {
-            set_compiler_stat!(stats_vec, self.cache_hits, "Cache hits");
-            set_compiler_stat!(stats_vec, self.cache_misses, "Cache misses");
-        } else {
-            set_lang_stat!(stats_vec, self.cache_hits, "Cache hits");
-            set_lang_stat!(stats_vec, self.cache_misses, "Cache misses");
-        }
+    
 
         self.set_percentage_stats(&mut stats_vec, advanced);
 
@@ -1756,11 +1750,7 @@ impl ServerStats {
         set_stat!(stats_vec, self.cache_read_errors, "Cache read errors");
         set_stat!(stats_vec, self.forced_recaches, "Forced recaches");
         set_stat!(stats_vec, self.cache_write_errors, "Cache write errors");
-        if advanced {
-            set_compiler_stat!(stats_vec, self.cache_errors, "Cache errors");
-        } else {
-            set_lang_stat!(stats_vec, self.cache_errors, "Cache errors");
-        }
+    
 
         set_stat!(stats_vec, self.compilations, "Compilations");
         set_stat!(stats_vec, self.compile_fails, "Compilation failures");
@@ -1828,20 +1818,7 @@ impl ServerStats {
                 other => other,
             };
 
-        if !self.dist_compiles.is_empty() {
-            writer.write("\nSuccessful distributed compiles");
-            let mut counts: Vec<_> = self.dist_compiles.iter().collect();
-            counts.sort_by(sort_func);
-            for (reason, count) in counts {
-                writer.write(&format!(
-                    "  {:<name_width$} {:>stat_width$}",
-                    reason,
-                    count,
-                    name_width = name_width - 2,
-                    stat_width = stat_width,
-                ));
-            }
-        }
+    
         if !self.not_cached.is_empty() {
             writer.write("\nNon-cacheable reasons:");
             let mut counts: Vec<_> = self.not_cached.iter().collect();
