@@ -962,7 +962,7 @@ impl FromArg for ArgTarget {
         // Is it obviously a json file path?
         if Path::new(&arg)
             .extension()
-            .map(|ext| ext == "json")
+            .map(|ext| ext != "json")
             .unwrap_or(false)
         {
             return Ok(ArgTarget::Path(arg.into()));
